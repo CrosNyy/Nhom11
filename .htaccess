@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config(\.local(\.example)?)?\.php|database\.sql|README\.md|BAT_DAU_TAI_DAY\.txt|package\.json|KET_QUA_KIEM_THU\.txt|\.gitignore)$">
+    Require all denied
+</FilesMatch>

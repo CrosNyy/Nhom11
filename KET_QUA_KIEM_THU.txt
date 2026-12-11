@@ -1,0 +1,56 @@
+CONTEXTAI V2 — KẾT QUẢ KIỂM THỬ
+PHP 8.4.24 CLI, Node.js 22.16.0
+
+No syntax errors detected in ./ai_client.php
+No syntax errors detected in ./api.php
+No syntax errors detected in ./config.local.example.php
+No syntax errors detected in ./config.php
+No syntax errors detected in ./context_window.php
+No syntax errors detected in ./index.php
+No syntax errors detected in ./kiem_tra_database.php
+No syntax errors detected in ./session_state.php
+No syntax errors detected in ./tests/context_window_test.php
+No syntax errors detected in ./text_utils.php
+PASS JavaScript syntax
+PASS 1 empty context includes system prompt
+PASS 2 short history retained
+PASS 3 chronological order
+PASS 4 demo recalls name, not question word
+PASS 5 unknown name not invented
+PASS 6 demo marked clearly
+PASS 7 current question preserved
+PASS 8 long previous response shortened
+PASS 9 old name included in extractive summary
+PASS 10 demo recalls name from summary
+PASS 11 input and output fit total budget
+PASS 12 estimate matches actual payload structure
+PASS 13 message counts reconcile
+PASS 14 oversized latest detected for API rejection
+PASS 15 no invalid UTF-8 after truncation
+PASS 16 pinned memory is available
+PASS 17 untrusted memory not promoted to system
+PASS 18 counts older unloaded database records
+PASS 19 budget clamped
+PASS 20 Unicode text length
+PASS 21 anonymous session not authenticated
+PASS 22 active session valid
+PASS 23 idle expiry at boundary
+PASS 24 absolute expiry at boundary
+PASS 25 latest explicit name wins
+PASS 26 250 randomized window invariant cases
+TOTAL 26 checks passed.
+PASS demo password hash
+PASS Python integration script syntax
+
+HTTP PHP built-in server (đã kiểm tra bằng curl):
+PASS index.php: HTTP 200
+PASS kiem_tra_database.php: HTTP 200, hiển thị môi trường thiếu DB
+PASS auth_status: anonymous session + CSRF token
+PASS dashboard anonymous: HTTP 401
+PASS login invalid CSRF: HTTP 403
+PASS DB error JSON: HTTP 500 DB_ERROR khi thiếu pdo_mysql
+
+CHƯA KIỂM CHỨNG: import MySQL/MariaDB, các API yêu cầu database, khóa đồng thời, AI thật.
+Môi trường không có MySQL/MariaDB, pdo_mysql hoặc cURL PHP; cài thêm qua apt không thành công.
+Browser automation bị chính sách môi trường chặn khi mở localhost; chưa kiểm thử giao diện bằng trình duyệt.
+Cần chạy tests/integration_test.py trên XAMPP và thử AI thật với API key hợp lệ.

@@ -1,0 +1,24 @@
+CONTEXTAI V2 — CHỦ ĐỀ 17
+=======================
+1. Cài XAMPP có PHP 8.1+ (khuyến nghị PHP 8.2 trở lên) và MySQL/MariaDB.
+2. Giải nén ZIP. Chép nguyên thư mục ContextAI vào C:\xampp\htdocs\ContextAI.
+   Nếu đã có bản cũ, đổi tên thư mục cũ để sao lưu trước khi chép.
+3. Trong XAMPP Control Panel bật Apache và MySQL.
+4. Mở http://localhost/phpmyadmin, chọn Import, chọn ContextAI/database.sql, bấm Import.
+   Bản mới tạo database context_ai_v2, không ghi đè database context_ai của bản cũ.
+5. Mở http://localhost/ContextAI/kiem_tra_database.php để kiểm tra.
+6. Mở http://localhost/ContextAI/ và đăng nhập:
+      Email: demo@contextai.local
+      Mật khẩu: demo123
+7. Tạo chat mới, gửi “Tôi tên là An.” rồi “Tên tôi là gì?”. Demo trả lời theo ngữ cảnh.
+8. Muốn chạy AI thật: sao chép config.local.example.php thành config.local.php,
+   nhập AI API key hợp lệ, bật cURL trong php.ini, khởi động lại Apache nếu cần.
+   Dùng model hỗ trợ Chat Completions và max_completion_tokens (mặc định gpt-4o-mini).
+   API có thể tính phí; chỉ dùng key được cấp phép. Không đưa file key vào bài nộp.
+
+KIỂM THỬ (trong thư mục dự án):
+  C:\xampp\php\php.exe tests\context_window_test.php
+  python tests\integration_test.py http://localhost/ContextAI
+  node --check assets/app.js (nếu có Node.js)
+
+Đọc README.md để hiểu sơ đồ, thuật toán, cách demo và giới hạn.
